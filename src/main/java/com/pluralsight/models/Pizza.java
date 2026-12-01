@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.models;
 
 import com.pluralsight.interfaces.MenuItem;
 import java.math.BigDecimal;
