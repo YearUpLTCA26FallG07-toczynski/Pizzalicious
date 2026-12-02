@@ -52,6 +52,7 @@ public class Program {
 
             System.out.println(YELLOW + "4. View Order" + RESET);
             System.out.println(YELLOW + "5. Checkout" + RESET);
+            System.out.println(PURPLE + "6. Signature Pizzas" + RESET);
 
             System.out.println(RED + "0. Exit" + RESET);
 
@@ -98,6 +99,10 @@ public class Program {
                                 RED + "You must order a pizza, drink, or garlic knots." + RESET
                         );
                     }
+                    break;
+
+                case 6:
+                    addSignaturePizza(scanner, order);
                     break;
 
                 case 0:
@@ -296,5 +301,132 @@ public class Program {
 
         System.out.println(BOLD + GREEN + "TOTAL: $" + order.getTotalPrice() + RESET);
         System.out.println(CYAN + "================================" + RESET);
+    }
+
+    public static void addSignaturePizza(Scanner scanner, Order order) {
+
+        System.out.println("\n===== SIGNATURE PIZZAS =====");
+        System.out.println("1. Margherita Pizza");
+        System.out.println("2. Veggie Pizza");
+        System.out.println("0. Back to Main Menu");
+        System.out.print("Choose a pizza: ");
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        Pizza pizza;
+
+        switch (choice) {
+            case 1:
+                pizza = new MargheritaPizza();
+                break;
+            case 2:
+                pizza = new VeggiePizza();
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println(RED + "Invalid choice!" + RESET);
+                return;
+        }
+
+        customizeSignaturePizza(scanner, pizza);
+        order.addItem(pizza);
+
+        System.out.println(GREEN + "Signature pizza added to your order!" + RESET);
+    }
+
+    public static void customizeSignaturePizza(Scanner scanner, Pizza pizza) {
+
+        boolean customizing = true;
+
+        while (customizing) {
+            System.out.println("\n===== CUSTOMIZE PIZZA =====");
+            System.out.println("1. Remove a topping");
+            System.out.println("2. Add a topping");
+            System.out.println("0. Finish customization");
+            System.out.print("Choose an option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    if (pizza.getToppings().isEmpty()) {
+                        System.out.println("There are no toppings to remove.");
+                        break;
+                    }
+
+                    System.out.println("\nCurrent Toppings:");
+                    for (int i = 0; i < pizza.getToppings().size(); i++) {
+                        System.out.println((i + 1) + ". "
+                                + pizza.getToppings().get(i).getName());
+                    }
+
+                    System.out.print("Enter topping number to remove: ");
+                    int removeChoice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (removeChoice >= 1
+                            && removeChoice <= pizza.getToppings().size()) {
+                        pizza.removeTopping(
+                                pizza.getToppings().get(removeChoice - 1));
+                        System.out.println(GREEN + "Topping removed!" + RESET);
+                    } else {
+                        System.out.println(RED + "Invalid topping!" + RESET);
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("\nAvailable Extra Toppings:");
+                    System.out.println("1. Pepperoni (Premium)");
+                    System.out.println("2. Sausage (Premium)");
+                    System.out.println("3. Mushrooms (Regular)");
+                    System.out.println("4. Onions (Regular)");
+                    System.out.println("5. Mozzarella (Premium)");
+                    System.out.print("Choose a topping: ");
+
+                    int addChoice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    switch (addChoice) {
+                        case 1:
+                            pizza.addTopping(new Topping(
+                                    "Pepperoni", "PREMIUM",
+                                    new BigDecimal("1.00")));
+                            break;
+                        case 2:
+                            pizza.addTopping(new Topping(
+                                    "Sausage", "PREMIUM",
+                                    new BigDecimal("1.00")));
+                            break;
+                        case 3:
+                            pizza.addTopping(new Topping(
+                                    "Mushrooms", "REGULAR",
+                                    BigDecimal.ZERO));
+                            break;
+                        case 4:
+                            pizza.addTopping(new Topping(
+                                    "Onions", "REGULAR",
+                                    BigDecimal.ZERO));
+                            break;
+                        case 5:
+                            pizza.addTopping(new Topping(
+                                    "Mozzarella", "PREMIUM",
+                                    new BigDecimal("1.00")));
+                            break;
+                        default:
+                            System.out.println(RED + "Invalid topping!" + RESET);
+                    }
+                    break;
+
+                case 0:
+                    customizing = false;
+                    break;
+
+                default:
+                    System.out.println(RED + "Invalid option!" + RESET);
+            }
+        }
     }
 }
