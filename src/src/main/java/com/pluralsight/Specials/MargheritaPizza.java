@@ -1,5 +1,8 @@
 
-package com.pluralsight.models;
+package com.pluralsight.Specials;
+
+import com.pluralsight.Models.Pizza;
+import com.pluralsight.Models.Topping;
 
 import java.math.BigDecimal;
 

@@ -1,7 +1,7 @@
 
-package com.pluralsight.models;
+package com.pluralsight.Addons;
 
-import com.pluralsight.interfaces.MenuItem;
+import com.pluralsight.Interfaces.MenuItem;
 import java.math.BigDecimal;
 
 public class GarlicKnots implements MenuItem {

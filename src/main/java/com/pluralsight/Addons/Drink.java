@@ -1,7 +1,7 @@
 
-package com.pluralsight.models;
+package com.pluralsight.Addons;
 
-import com.pluralsight.interfaces.MenuItem;
+import com.pluralsight.Models.MenuItem;
 import java.math.BigDecimal;
 
 public class Drink implements MenuItem {

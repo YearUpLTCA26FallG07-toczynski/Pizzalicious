@@ -1,0 +1,8 @@
+===== PIZZA-LICIOUS RECEIPT =====
+
+Personal Pizza, Thin crust, Stuffed Crust, Toppings: [com.pluralsight.Models.Topping@6576fe71, com.pluralsight.Models.Topping@76fb509a]
+Price: $11.00
+
+-------------------------------
+TOTAL: $11.00
+===============================

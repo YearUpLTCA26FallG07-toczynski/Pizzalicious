@@ -1,7 +1,7 @@
 
-package com.pluralsight.models;
+package com.pluralsight.Models;
 
-import com.pluralsight.interfaces.MenuItem;
+import com.pluralsight.Interfaces.MenuItem;
 
 import java.io.IOException;
 import java.nio.file.Files;

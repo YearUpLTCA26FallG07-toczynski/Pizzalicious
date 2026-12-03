@@ -1,0 +1,8 @@
+===== PIZZA-LICIOUS RECEIPT =====
+
+Personal Pizza, Regular crust, Stuffed Crust, Toppings: Pepperoni, Sausage
+Price: $12.00
+
+-------------------------------
+TOTAL: $12.00
+===============================
